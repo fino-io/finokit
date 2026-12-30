@@ -78,7 +78,7 @@ func (c *Client) Read(ctx context.Context, key string, opts ...Option) (*Object,
 	if err != nil {
 		return nil, fmt.Errorf("get object %q from bucket %q: %w", key, bucket, err)
 	}
-	defer object.Close()
+	defer func() { _ = object.Close() }()
 
 	info, err := object.Stat()
 	if err != nil {

@@ -71,7 +71,7 @@ func fieldSet(field *structs.Field, v string) error {
 	case flag.Value:
 		if v := reflect.ValueOf(field.Value()); v.IsNil() {
 			typ := v.Type()
-			if typ.Kind() == reflect.Ptr {
+			if typ.Kind() == reflect.Pointer {
 				typ = typ.Elem()
 			}
 

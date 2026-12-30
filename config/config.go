@@ -133,7 +133,7 @@ func ScanFrom(v interface{}, key string, alternatives ...string) error {
 	}
 
 	rv := reflect.ValueOf(v)
-	if rv.Kind() != reflect.Ptr || rv.IsNil() {
+	if rv.Kind() != reflect.Pointer || rv.IsNil() {
 		return ErrScanTargetNilPointer
 	}
 
