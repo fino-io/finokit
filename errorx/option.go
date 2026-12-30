@@ -26,6 +26,10 @@ func WithMessageParam(key, value string) Option {
 		if err == nil || key == "" {
 			return
 		}
+		if err.params == nil {
+			err.params = make(map[string]string)
+		}
+		err.params[key] = value
 		err.message = strings.ReplaceAll(err.message, fmt.Sprintf("{%s}", key), value)
 	}
 }

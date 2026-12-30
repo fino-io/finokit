@@ -27,6 +27,14 @@ func TestDefinitionNewCreatesCodedError(t *testing.T) {
 	if got.Message() != "task t-1 not found" {
 		t.Fatalf("unexpected message: %q", got.Message())
 	}
+	params := got.MessageParams()
+	if params["task_id"] != "t-1" {
+		t.Fatalf("unexpected message params: %+v", params)
+	}
+	params["task_id"] = "mutated"
+	if got.MessageParams()["task_id"] != "t-1" {
+		t.Fatalf("MessageParams should return a copy: %+v", got.MessageParams())
+	}
 	if got.Extra()["task_id"] != "t-1" {
 		t.Fatalf("unexpected extra: %+v", got.Extra())
 	}

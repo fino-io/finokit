@@ -20,6 +20,7 @@ type CodedError interface {
 type Error struct {
 	def     Definition
 	message string
+	params  map[string]string
 	extra   map[string]string
 	stack   string
 	// cause is retained for error unwrapping and internal diagnostics only.
@@ -127,6 +128,17 @@ func (e *Error) StatusCode() int {
 
 func (e *Error) Message() string {
 	return e.message
+}
+
+func (e *Error) MessageParams() map[string]string {
+	if e.params == nil {
+		return nil
+	}
+	cp := make(map[string]string, len(e.params))
+	for k, v := range e.params {
+		cp[k] = v
+	}
+	return cp
 }
 
 func (e *Error) Extra() map[string]string {
